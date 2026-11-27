@@ -1,0 +1,108 @@
+{
+  "format": "g1d_sim2real_bundle_v1",
+  "created_utc": "2026-11-27T02:30:25.430837+00:00",
+  "purpose": "portable offline inference and shadow deployment preparation; NO hardware actuation",
+  "deployment_ready": false,
+  "clinical_safety_validated": false,
+  "trusted_checkpoint_note": "Native SB3 ZIP and VecNormalize pickle were exported from locally trusted checkpoints; do not deserialize untrusted replacements.",
+  "models": {
+    "scan_tactile": {
+      "kind": "torchscript_actor",
+      "actor_path": "artifacts/scan_tactile/actor.pt",
+      "native_policy_path": "artifacts/scan_tactile/policy_sb3.zip",
+      "schema_path": "artifacts/scan_tactile/schema.json",
+      "config_path": "artifacts/scan_tactile/config.json",
+      "fixture_path": "artifacts/scan_tactile/parity_fixture.npz",
+      "observation_mode": "tactile",
+      "source_model": "runs/scan_feedback_20261109_155642_tactile/best_000001000000.zip",
+      "source_model_sha256": "8f2580f670c4858f69eec231ae5cbfb9e5c4656d8fb4849c0503a71c818687dd",
+      "source_manifest_sha256": "4b66221d08fb634a3ad96830ee436ddb58a579d0e042628fcc13e688058615cd",
+      "parity": {
+        "max_absolute_errors": {
+          "batched_vs_sb3": 0.0,
+          "single_vs_sb3": 0.0,
+          "single_vs_batch": 5.960464477539062e-07
+        },
+        "tolerance": 1e-06,
+        "samples": 17,
+        "inputs": "bounded synthetic random vectors plus one literal all-zero vector; NOT physical test evidence",
+        "passed": true,
+        "device": "cpu"
+      },
+      "vecnormalize": null,
+      "deployment_ready": false
+    },
+    "scan_no_tactile": {
+      "kind": "torchscript_actor",
+      "actor_path": "artifacts/scan_no_tactile/actor.pt",
+      "native_policy_path": "artifacts/scan_no_tactile/policy_sb3.zip",
+      "schema_path": "artifacts/scan_no_tactile/schema.json",
+      "config_path": "artifacts/scan_no_tactile/config.json",
+      "fixture_path": "artifacts/scan_no_tactile/parity_fixture.npz",
+      "observation_mode": "no_tactile",
+      "source_model": "runs/scan_feedback_20261109_155642_no_tactile/best_000000780000.zip",
+      "source_model_sha256": "2ed65945175a55cd41c8848a036f47be8102f2d1233d7b67dfbe53a1d41d6445",
+      "source_manifest_sha256": "d7786db41e4ad187e0f74214d813eab855736f80876e759259693d684c92eb0a",
+      "parity": {
+        "max_absolute_errors": {
+          "batched_vs_sb3": 0.0,
+          "single_vs_sb3": 0.0,
+          "single_vs_batch": 2.086162567138672e-07
+        },
+        "tolerance": 1e-06,
+        "samples": 17,
+        "inputs": "bounded synthetic random vectors plus one literal all-zero vector; NOT physical test evidence",
+        "passed": true,
+        "device": "cpu"
+      },
+      "vecnormalize": null,
+      "deployment_ready": false
+    },
+    "grasp_initializer": {
+      "kind": "native_sb3_archive",
+      "native_model_path": "artifacts/grasp_initializer/policy_sb3.zip",
+      "normalization_path": "artifacts/grasp_initializer/vecnormalize.pkl",
+      "pair_path": "artifacts/grasp_initializer/pair.json",
+      "schema_path": "artifacts/grasp_initializer/schema.json",
+      "config_path": "artifacts/grasp_initializer/config.json",
+      "source_model": "grasp_reports/probe_ppo_validation_v1/bc_ppo_pipeline/final_model.zip",
+      "source_model_sha256": "f3908de259f8e06db1cf65f2f021b5043228d90af74942071cb29a96ce81d953",
+      "source_normalization_sha256": "b47ec39d418ebd116551a3e1456223eda4ae006a4c1726e4456cbe79157830fe",
+      "deployment_ready": false,
+      "status": "archive_only_requires_original_simulation_observation_builder"
+    }
+  },
+  "files": {
+    "artifacts/evaluation_summary.json": "0e0045fadb8a7587416bfff6f9ffc9b875843b89af019cb434811aa523fc9f51",
+    "artifacts/grasp_initializer/config.json": "79c7e3c240a7fb6630eaadba61d14a151eb3ef55eccd89c018bda4306d053f64",
+    "artifacts/grasp_initializer/pair.json": "2548ca940514271d8264d0363073c42396a6ad8988853b557ab34980112611f7",
+    "artifacts/grasp_initializer/policy_sb3.zip": "f3908de259f8e06db1cf65f2f021b5043228d90af74942071cb29a96ce81d953",
+    "artifacts/grasp_initializer/schema.json": "0f8d30e1282141c90f03d5ec891fbee09d80b38b1669917c4536e8016cb257dd",
+    "artifacts/grasp_initializer/source_pair.json": "50d87703fd8d0ee97116e48b6ece707bc9c1071d267036a1387b5099339316b4",
+    "artifacts/grasp_initializer/vecnormalize.pkl": "b47ec39d418ebd116551a3e1456223eda4ae006a4c1726e4456cbe79157830fe",
+    "artifacts/scan_no_tactile/actor.pt": "57e72a3168282635a4c7d3d90d430e574f5dcaee5a9d5c8aee873f226502d3a8",
+    "artifacts/scan_no_tactile/config.json": "5410a8744194dfc662c95170ea6d805adb19a5bf50af18d9ece3cad0814d202c",
+    "artifacts/scan_no_tactile/parity_fixture.npz": "143b1cc65d87f70f26730927cb7efa9e3a760fe8521e8232ca201724122a653f",
+    "artifacts/scan_no_tactile/policy_sb3.zip": "2ed65945175a55cd41c8848a036f47be8102f2d1233d7b67dfbe53a1d41d6445",
+    "artifacts/scan_no_tactile/schema.json": "e18ef5ce7f768465fbe90adf82d216c600ca26f2d1e38c3fad3fb919356f21e9",
+    "artifacts/scan_tactile/actor.pt": "c6695b73e3408ab0b48e3e180e8000b713a52c8456ece1cc3d17ac40d69a84ae",
+    "artifacts/scan_tactile/config.json": "d014de284d85d944f568ffb57946a63593478e048a418826d1bbe962def9d70b",
+    "artifacts/scan_tactile/parity_fixture.npz": "507a11c5fab30f25376bb016891ac628ea3c8d9dc48bb204f73222d6ae01b2d4",
+    "artifacts/scan_tactile/policy_sb3.zip": "8f2580f670c4858f69eec231ae5cbfb9e5c4656d8fb4849c0503a71c818687dd",
+    "artifacts/scan_tactile/schema.json": "72d151bd0d94576e44544a22e0c0e0a91f6fa9313def17f5d2e4a53af9903c68"
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "torch": "2.14.0",
+    "stable-baselines3": "2.9.0",
+    "gymnasium": "1.3.0"
+  },
+  "omitted": [
+    "compiled MuJoCo scenes",
+    "full training datasets",
+    "patient anatomy",
+    "robot meshes",
+    "credentials",
+    "real robot command implementation"
+  ]
+}

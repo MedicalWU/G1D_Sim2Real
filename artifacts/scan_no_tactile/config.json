@@ -1,0 +1,153 @@
+{
+  "format": "non_runnable_training_config_snapshot_v1",
+  "runnable": false,
+  "note": "Simulator dependencies omitted; numerical training settings retained, not a hardware configuration.",
+  "training_configuration": {
+    "format": "tactile_interaction_v1",
+    "task": "scan",
+    "observation_mode": "no_tactile",
+    "history_frames": 8,
+    "scan_start_mode": "scheduled",
+    "safety_metrics": {
+      "force_limit_n": 3.0,
+      "contact_threshold_n": 0.03
+    },
+    "path_parameterization": "arc_length",
+    "grasp_config_path": {
+      "omitted_host_path": true,
+      "reason": "external simulator dependency; not included"
+    },
+    "target_bank": {
+      "omitted_host_path": true,
+      "reason": "external simulator dependency; not included"
+    },
+    "reset_grasp_run": {
+      "omitted_host_path": true,
+      "reason": "external simulator dependency; not included"
+    },
+    "reset_grasp_model": "final_model",
+    "compiled_scene_path": {
+      "omitted_host_path": true,
+      "reason": "external simulator dependency; not included"
+    },
+    "compiled_scene_sha256": "0501206d0451283a6833c6d8cadf9de2bac0d7002b0567272bb5ebb0a905cea8",
+    "human_surface": {
+      "center_world_m": [
+        0.42,
+        0.0,
+        0.935
+      ],
+      "yaw_deg": 0.0,
+      "handedness": "left",
+      "forearm_radius_m": 0.035,
+      "forearm_segment_length_m": 0.12,
+      "forearm_shape": "ellipsoid",
+      "forearm_transverse_radius_m": 0.039,
+      "forearm_longitudinal_radius_m": 0.16,
+      "forearm_longitudinal_offset_m": -0.04
+    },
+    "scan_path": {
+      "mode": "linear",
+      "length_m": 0.04,
+      "width_m": 0.0,
+      "period_s": 10.0
+    },
+    "scene_adjustments": {
+      "left_elbow_rad": 1.0,
+      "grasp_table_lower_m": 0.03,
+      "phantom_floor_support": true
+    },
+    "target_force_n": 1.5,
+    "force_tolerance_n": 0.3,
+    "episode_seconds": 20.0,
+    "initialization": {
+      "clearance_range_m": [
+        0.0005,
+        0.0015
+      ],
+      "preload_probability": 1.0,
+      "preload_force_range_n": [
+        0.3,
+        0.8
+      ],
+      "preload_speed_m_s": 0.0015,
+      "preload_timeout_s": 5.0
+    },
+    "compliance": {
+      "time_constant_s": [
+        0.025,
+        0.045
+      ],
+      "damping_ratio": [
+        0.9,
+        1.2
+      ],
+      "impedance_min": [
+        0.65,
+        0.8
+      ],
+      "impedance_max": 0.95,
+      "impedance_width_m": 0.004,
+      "sliding_friction": [
+        0.1,
+        0.2
+      ]
+    },
+    "control": {
+      "normal_speed_m_s": 0.004,
+      "max_action_delta": 0.15,
+      "damping": 0.0001,
+      "orientation_gain": 2.0,
+      "max_angular_speed_rad_s": 0.25,
+      "tangential_gain": 1.0,
+      "max_tangent_correction_m_s": 0.002,
+      "max_joint_target_error_rad": 0.1
+    },
+    "tactile": {
+      "delay_steps": 1,
+      "noise_std_n": 0.005,
+      "clip_n": 50.0,
+      "scale_n": 10.0,
+      "contact_change_threshold_n": 0.05
+    },
+    "scan": {
+      "speed_m_s": 0.004,
+      "acceleration_m_s2": 0.004,
+      "start_delay_s": 3.0,
+      "contact_gate_seconds": 0.3,
+      "recovery_timeout_s": 2.0,
+      "acquisition_timeout_s": 5.0,
+      "bins": 12,
+      "contact_memory_s": 0.15
+    },
+    "success": {
+      "min_hold_seconds": 3.0,
+      "stable_fraction": 0.9,
+      "coverage_fraction": 0.95,
+      "moving_stable_fraction": 0.9,
+      "orientation_tolerance_deg": 20.0,
+      "path_tolerance_m": 0.008,
+      "settling_seconds": 3.0
+    },
+    "guards": {
+      "force_peak_n": 12.0,
+      "robot_force_peak_n": 8.0,
+      "max_penetration_m": 0.008,
+      "max_gap_m": 0.025,
+      "max_slip_m": 0.015,
+      "max_grasp_rotation_deg": 25.0
+    },
+    "reward": {
+      "force_error": 2.0,
+      "window_contact": 1.0,
+      "approach_gap": 1.0,
+      "orientation": 0.2,
+      "slip": 0.25,
+      "action_rate": 0.03,
+      "action_magnitude": 0.005,
+      "force_change": 0.02,
+      "failure": 10.0,
+      "success": 5.0
+    }
+  }
+}

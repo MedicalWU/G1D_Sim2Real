@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "g1d-sim2real"
+version = "0.1.0"
+description = "Portable research PPO actors for G1-D/Revo2 tactile tool interaction; offline inference only"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "torch>=2.2,<3"]
+
+[project.optional-dependencies]
+sb3 = ["stable-baselines3>=2.4,<3", "gymnasium>=1,<2"]
+
+[tool.setuptools.packages.find]
+include = ["g1d_deploy*", "g1d_tactile*"]

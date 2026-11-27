@@ -1,0 +1,8 @@
+{
+  "task": "target_conditioned_probe_grasp_ppo_v1",
+  "model": "final_model.zip",
+  "normalization": "final_vecnormalize.pkl",
+  "num_timesteps": 4096,
+  "model_sha256": "f3908de259f8e06db1cf65f2f021b5043228d90af74942071cb29a96ce81d953",
+  "normalization_sha256": "b47ec39d418ebd116551a3e1456223eda4ae006a4c1726e4456cbe79157830fe"
+}

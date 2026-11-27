@@ -1,0 +1,206 @@
+{
+  "source_report": "grasp_reports/tactile_feedback_comparison_20261110_131708_153073/report.json",
+  "source_report_sha256": "ab38cdac71fe30591e048eff5d7f503e8a9124264abead8dcb9e2e8d409e6126",
+  "condition": "nominal",
+  "training_seed": 42,
+  "summary": {
+    "task_success": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.6666666666666666,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.5666666666666667,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 0.1,
+      "paired_episode_bootstrap_ci95": [
+        -0.1,
+        0.3333333333333333
+      ]
+    },
+    "safe_scan_success": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.6666666666666666,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.5666666666666667,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 0.1,
+      "paired_episode_bootstrap_ci95": [
+        -0.1,
+        0.3008333333333288
+      ]
+    },
+    "force_mae_n": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.19153478702929502,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.20526677536535567,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": -0.013731988336060612,
+      "paired_episode_bootstrap_ci95": [
+        -0.019748390009492595,
+        -0.006481788902650613
+      ]
+    },
+    "force_rmse_n": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.2606049005069659,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.2718431419750559,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": -0.011238241468089976,
+      "paired_episode_bootstrap_ci95": [
+        -0.015138357423631798,
+        -0.006433848184362608
+      ]
+    },
+    "force_error_p95_n": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.5739050354461858,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.589531923949069,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": -0.01562688850288323,
+      "paired_episode_bootstrap_ci95": [
+        -0.01794219068656411,
+        -0.013250867285646069
+      ]
+    },
+    "force_peak_n": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 2.155387261059608,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 2.163190935481671,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": -0.007803674422062764,
+      "paired_episode_bootstrap_ci95": [
+        -0.011275826121203892,
+        -0.00439248939564796
+      ]
+    },
+    "over_limit_fraction": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.0,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.0,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 0.0,
+      "paired_episode_bootstrap_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "over_limit_excess_impulse_ns": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.0,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.0,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 0.0,
+      "paired_episode_bootstrap_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "contact_loss_fraction": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 1.666666666666666e-05,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 9.999999999999997e-06,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 6.666666666666664e-06,
+      "paired_episode_bootstrap_ci95": [
+        -9.999999999999997e-06,
+        2.6666666666666656e-05
+      ]
+    },
+    "longest_contact_loss_s": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.0002666666666666667,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.0002,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 6.666666666666667e-05,
+      "paired_episode_bootstrap_ci95": [
+        -0.0002,
+        0.0003333333333333333
+      ]
+    },
+    "effective_coverage_fraction": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.9861111111111112,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.9833333333333335,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 0.002777777777777779,
+      "paired_episode_bootstrap_ci95": [
+        -0.013888888888888885,
+        0.01944444444444444
+      ]
+    },
+    "moving_stable_fraction": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.8764828431372376,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.9131127450980177,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": -0.036629901960780045,
+      "paired_episode_bootstrap_ci95": [
+        -0.06235202205881731,
+        -0.015857689950977343
+      ]
+    },
+    "moving_force_mae_n": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.16985442423635766,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.14223660473825506,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 0.027617819498102596,
+      "paired_episode_bootstrap_ci95": [
+        0.01879994000911732,
+        0.03601857729530223
+      ]
+    },
+    "max_grasp_slip_m": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 0.003960500295848488,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 0.003979670388150291,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": -1.917009230180336e-05,
+      "paired_episode_bootstrap_ci95": [
+        -2.1986216212818387e-05,
+        -1.6428118394176308e-05
+      ]
+    },
+    "duration_s": {
+      "paired_episodes": 30,
+      "total_episodes": 30,
+      "tactile_mean": 20.000000000000007,
+      "tactile_measured_episodes": 30,
+      "no_tactile_mean": 20.000000000000007,
+      "no_tactile_measured_episodes": 30,
+      "tactile_minus_no_tactile": 0.0,
+      "paired_episode_bootstrap_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "clinical_safety_validated": false,
+  "dynamic_surface_disturbance_tested": false,
+  "note": "One training seed; tactile improves full-trajectory MAE but is worse on moving-only MAE in this report."
+}

@@ -1,0 +1,15 @@
+{
+  "format": "g1d_grasp_archival_schema_v1",
+  "observation_dimension": 92,
+  "action_dimension": 13,
+  "vecnormalize": "vecnormalize.pkl",
+  "status": "simulation_initializer_archive_NOT_direct_hardware_policy",
+  "deployment_ready": false,
+  "training": "BC warm start plus 4096 PPO transitions with behavior anchoring",
+  "limitations": [
+    "privileged generated grasp target, object pose and phase schedule",
+    "near-object reset, fixed base/waist, single accepted target",
+    "simulated large grasp forces are NOT calibrated hardware limits",
+    "MuJoCo scene and target assets intentionally omitted"
+  ]
+}

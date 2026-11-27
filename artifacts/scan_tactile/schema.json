@@ -1,0 +1,260 @@
+{
+  "format": "g1d_scan_actor_schema_v1",
+  "actor_dimension": 720,
+  "frame_dimension": 90,
+  "history_frames": 8,
+  "dtype": "float32",
+  "observation_mode": "tactile",
+  "history_order": "oldest_to_newest",
+  "history_initialization": "repeat first frame eight times",
+  "control_frequency_hz": 50.0,
+  "control_dt_s": 0.02,
+  "vecnormalize": null,
+  "layout": {
+    "tactile": [
+      0,
+      5
+    ],
+    "tactile_delta": [
+      5,
+      15
+    ],
+    "proprioception": [
+      15,
+      71
+    ],
+    "task": [
+      71,
+      89
+    ],
+    "previous_action": [
+      89,
+      90
+    ]
+  },
+  "fields": [
+    {
+      "name": "tactile",
+      "start": 0,
+      "stop": 5,
+      "scaling": "five delayed/noisy simulated touch readings / 10 N",
+      "source": "sensor"
+    },
+    {
+      "name": "tactile_baseline_delta",
+      "start": 5,
+      "stop": 10,
+      "scaling": "(touch - reset baseline) / 10 N",
+      "source": "sensor"
+    },
+    {
+      "name": "tactile_step_delta",
+      "start": 10,
+      "stop": 15,
+      "scaling": "(touch - previous delayed touch) / 10 N",
+      "source": "sensor"
+    },
+    {
+      "name": "arm_position",
+      "start": 15,
+      "stop": 22,
+      "scaling": "radians",
+      "source": "proprioception"
+    },
+    {
+      "name": "hand_position",
+      "start": 22,
+      "stop": 33,
+      "scaling": "radians; includes coupled distal joints",
+      "source": "proprioception"
+    },
+    {
+      "name": "arm_velocity",
+      "start": 33,
+      "stop": 40,
+      "scaling": "clip(rad/s, -10, 10) / 10",
+      "source": "proprioception"
+    },
+    {
+      "name": "hand_velocity",
+      "start": 40,
+      "stop": 51,
+      "scaling": "clip(rad/s, -10, 10) / 10",
+      "source": "proprioception"
+    },
+    {
+      "name": "arm_target",
+      "start": 51,
+      "stop": 58,
+      "scaling": "radians",
+      "source": "command"
+    },
+    {
+      "name": "hand_target",
+      "start": 58,
+      "stop": 64,
+      "scaling": "six normalized commands in [0,1]",
+      "source": "command"
+    },
+    {
+      "name": "arm_tracking_error",
+      "start": 64,
+      "stop": 71,
+      "scaling": "(arm_target - arm_position) / 0.1 rad",
+      "source": "proprioception"
+    },
+    {
+      "name": "surface_normal_world",
+      "start": 71,
+      "stop": 74,
+      "scaling": "unit vector; points away from surface",
+      "source": "privileged_geometry"
+    },
+    {
+      "name": "surface_tangent_world",
+      "start": 74,
+      "stop": 77,
+      "scaling": "unit vector",
+      "source": "privileged_geometry"
+    },
+    {
+      "name": "tangent_velocity_reference",
+      "start": 77,
+      "stop": 80,
+      "scaling": "tangent * external_speed / 0.01 m/s",
+      "source": "task_reference"
+    },
+    {
+      "name": "target_normal_force",
+      "start": 80,
+      "stop": 81,
+      "scaling": "target_force / 10 N",
+      "source": "task_reference"
+    },
+    {
+      "name": "signed_surface_gap",
+      "start": 81,
+      "stop": 82,
+      "scaling": "clip(window-surface dot normal / 0.01 m, -5, 5)",
+      "source": "privileged_geometry"
+    },
+    {
+      "name": "orientation_error",
+      "start": 82,
+      "stop": 85,
+      "scaling": "world-frame rotation error vector, radians",
+      "source": "privileged_geometry"
+    },
+    {
+      "name": "normal_velocity_actual",
+      "start": 85,
+      "stop": 86,
+      "scaling": "clip(actual_normal_velocity / 0.01 m/s, -5, 5)",
+      "source": "privileged_geometry"
+    },
+    {
+      "name": "reference_progress",
+      "start": 86,
+      "stop": 87,
+      "scaling": "reference_distance / reference_length",
+      "source": "task_reference"
+    },
+    {
+      "name": "scan_started",
+      "start": 87,
+      "stop": 88,
+      "scaling": "scheduled start flag (0 or 1)",
+      "source": "task_reference"
+    },
+    {
+      "name": "estimated_contact",
+      "start": 88,
+      "stop": 89,
+      "scaling": "always zero in this scheduled-start protocol",
+      "source": "task_reference"
+    },
+    {
+      "name": "previous_action",
+      "start": 89,
+      "stop": 90,
+      "scaling": "previous rate-limited normalized normal action",
+      "source": "command"
+    }
+  ],
+  "touch_order": [
+    "thumb",
+    "index",
+    "middle",
+    "ring",
+    "pinky"
+  ],
+  "arm_joint_order": [
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "hand_joint_order": [
+    "right_thumb_metacarpal_joint",
+    "right_thumb_proximal_joint",
+    "right_thumb_distal_joint",
+    "right_index_proximal_joint",
+    "right_index_distal_joint",
+    "right_middle_proximal_joint",
+    "right_middle_distal_joint",
+    "right_ring_proximal_joint",
+    "right_ring_distal_joint",
+    "right_pinky_proximal_joint",
+    "right_pinky_distal_joint"
+  ],
+  "hand_command_order": [
+    "thumb_opposition",
+    "thumb_flexion",
+    "index_flexion",
+    "middle_flexion",
+    "ring_flexion",
+    "pinky_flexion"
+  ],
+  "no_tactile_mask": {
+    "zero_per_frame_slice": [
+      0,
+      15
+    ],
+    "applies": false
+  },
+  "tactile_training_model": {
+    "scale_n": 10.0,
+    "delay_steps": 1,
+    "noise_std_n": 0.005,
+    "clip_n": 50.0,
+    "hardware_array_calibrated": false
+  },
+  "action": {
+    "dimension": 1,
+    "dtype": "float32",
+    "low": [
+      -1.0
+    ],
+    "high": [
+      1.0
+    ],
+    "normal_speed_m_s": 0.004,
+    "max_action_delta": 0.15,
+    "positive_direction": "outward_retract_along_surface_normal",
+    "negative_direction": "inward_approach_surface",
+    "postprocess_order": "clip actor to [-1,1]; rate-limit relative to previous action; multiply by normal_speed_m_s",
+    "not_joint_commands": true
+  },
+  "scope": "learned normal velocity only; external tangential path/orientation and Jacobian IK are not exported",
+  "deployment_ready": false,
+  "clinical_safety_validated": false,
+  "limitations": [
+    "privileged surface gap, normal and orientation must be supplied by a calibrated external estimator",
+    "MuJoCo scalar touches are not calibrated BrainCo tactile array readings",
+    "real robot SDK, watchdog, joint mapping, force limits and independent emergency stop remain unvalidated",
+    "no physical grasp, approach acquisition or transport is provided by this actor"
+  ]
+}
